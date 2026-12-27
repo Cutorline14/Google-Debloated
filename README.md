@@ -5,7 +5,7 @@ Script para Violentmonkey que deja limpia la página de resultados de Google: si
 ## Instalar
 
 1. Instala [Violentmonkey](https://violentmonkey.github.io/) en el navegador.
-2. Abre este enlace y pulsa **Instalar**: [google-debloated.user.js](https://raw.githubusercontent.com/Cutorline14/google-debloated/main/google-debloated.user.js)
+2. Abre este enlace y pulsa **Instalar**: [google-debloated.user.js](https://raw.githubusercontent.com/Cutorline14/Google-Debloated/main/google-debloated.user.js)
 
 Las versiones nuevas llegan solas.
 
