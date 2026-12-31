@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Google Debloated
 // @namespace    google-debloated
-// @version      1.1.1
+// @version      1.1.2
 // @description  Cleans up Google's results page: no AI, no ads and no distractions.
 // @description:es Deja la página de resultados de Google limpia: sin IA, sin anuncios y sin distracciones.
 // @author       Cutor
@@ -980,12 +980,15 @@
       display: flex; align-items: center; justify-content: center;
       font: 14px/20px "Google Sans", "Segoe UI", Arial, sans-serif; }
     .panel { --fondo: #fff; --texto: #1f1f1f; --suave: #5f6368; --linea: #e3e3e3; --color: #0b57d0;
-      box-sizing: border-box; width: min(420px, 94vw); max-height: 88vh; overflow: auto;
-      padding: 20px 24px; border-radius: 20px; background: var(--fondo); color: var(--texto);
+      box-sizing: border-box; width: min(420px, 94vw); max-height: 88vh; overflow: hidden;
+      display: flex; flex-direction: column; border-radius: 20px; background: var(--fondo); color: var(--texto);
       box-shadow: 0 8px 40px #0006; }
     .panel.oscuro { --fondo: #282a2f; --texto: #e8e8e8; --suave: #a4a8ad; --linea: #3f4247; --color: #a8c7fa;
       color-scheme: dark; }
-    header { display: flex; align-items: center; gap: 10px; }
+    /* La cabecera se queda fija y se desplaza lo de debajo: así la barra no tapa las esquinas. */
+    header { flex: none; display: flex; align-items: center; gap: 10px; padding: 20px 24px 0; }
+    .cuerpo { min-height: 0; overflow: auto; padding: 0 24px 20px;
+      scrollbar-width: thin; scrollbar-color: var(--suave) transparent; }
     h2 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 500; }
     .version { flex: 1; color: var(--suave); }
     button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none;
@@ -1088,9 +1091,10 @@
         crear('h2', { textContent: NOMBRE }),
         crear('span', { className: 'version', textContent: `v${VERSION}` }),
         cerrar),
-      crear('label', {}, `${texto('idioma')}${idioma === 'en' ? '' : ' / Language'}`, selector),
-      general,
-      opciones);
+      crear('div', { className: 'cuerpo' },
+        crear('label', {}, `${texto('idioma')}${idioma === 'en' ? '' : ' / Language'}`, selector),
+        general,
+        opciones));
 
     const fondo = crear('div', { className: 'fondo' }, panel);
     fondo.addEventListener('click', (evento) => { if (evento.target === fondo) cerrarPanel(); });
