@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Google Debloated
 // @namespace    google-debloated
-// @version      1.1.0
+// @version      1.1.1
 // @description  Cleans up Google's results page: no AI, no ads and no distractions.
 // @description:es Deja la página de resultados de Google limpia: sin IA, sin anuncios y sin distracciones.
 // @author       Cutor
@@ -999,8 +999,7 @@
     select { flex: none; max-width: 60%; padding: 5px 8px; border: 1px solid var(--linea); border-radius: 8px;
       background: var(--fondo); color: var(--texto); font: inherit; cursor: pointer; }
     input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--color); cursor: pointer; }
-    .opciones.apagado { opacity: .45; pointer-events: none; }
-    p { margin: 14px 0 0; font-size: 12px; line-height: 16px; color: var(--suave); }`;
+    .opciones.apagado { opacity: .45; pointer-events: none; }`;
 
   const crear = (etiqueta, datos = {}, ...hijos) => {
     const elemento = Object.assign(document.createElement(etiqueta), datos);
@@ -1020,7 +1019,7 @@
   if (!IDIOMAS[idioma]) idioma = 'en';
 
   // Texto del panel en el idioma elegido. Las líneas van en el orden de CLAVES.
-  const CLAVES = ['menu', 'cerrar', 'general', 'nota', 'idioma',
+  const CLAVES = ['menu', 'cerrar', 'general', 'idioma',
     ...Object.entries(GRUPOS).flatMap(([grupo, claves]) => [grupo, ...claves])];
   const lineas = (codigo) => IDIOMAS[codigo][1].trim().split('\n').map((linea) => linea.trim());
   const texto = (clave) => lineas(idioma)[CLAVES.indexOf(clave)] || lineas('en')[CLAVES.indexOf(clave)];
@@ -1091,8 +1090,7 @@
         cerrar),
       crear('label', {}, `${texto('idioma')}${idioma === 'en' ? '' : ' / Language'}`, selector),
       general,
-      opciones,
-      crear('p', { textContent: texto('nota') }));
+      opciones);
 
     const fondo = crear('div', { className: 'fondo' }, panel);
     fondo.addEventListener('click', (evento) => { if (evento.target === fondo) cerrarPanel(); });
@@ -1134,8 +1132,7 @@
       en: ['English', `
         Open settings
         Close
-        Enable the script *
-        * Reload the page to see these changes in full.
+        Enable the script
         Language
         Top of the page
         Remove the left sidebar
@@ -1157,14 +1154,14 @@
         Remove Tools (except in Images)
         Remove the suggestions below the tabs
         Results
-        Remove everything AI *
+        Remove everything AI
         Remove ads and sponsored results
         Remove What people are saying
         Remove People also ask
         Remove Places (unless you search for restaurants)
         Smaller Top stories
         Right panel
-        See results about, inside See more *
+        See results about, inside See more
         Latest posts, inside See more
         People also search for, inside See more
         Images
@@ -1179,17 +1176,16 @@
         Remove the personalized results notice
         Remove Help and Send feedback
         Appearance
-        Black theme when signed out *
+        Black theme when signed out
         Privacy and filters
         Always reject cookies, without showing the notice
-        Don't share my exact location *
-        Block telemetry *
-        Show results unfiltered and unblurred (signed out) *`],
+        Don't share my exact location
+        Block telemetry
+        Show results unfiltered and unblurred (signed out)`],
       es: ['Español', `
         Abrir opciones
         Cerrar
-        Activar el script *
-        * Estos cambios se notan del todo al recargar la página.
+        Activar el script
         Idioma
         Arriba
         Quitar la barra lateral izquierda
@@ -1211,14 +1207,14 @@
         Quitar Herramientas (menos en Imágenes)
         Quitar las sugerencias bajo las pestañas
         Resultados
-        Quitar todo lo de IA *
+        Quitar todo lo de IA
         Quitar anuncios y patrocinados
         Quitar Opiniones de usuarios
         Quitar Más preguntas
         Quitar Sitios y Sitios web relacionados (menos si buscas restaurantes)
         Noticias destacadas en pequeño
         Panel de la derecha
-        Ver resultados relacionados, dentro de Ver más *
+        Ver resultados relacionados, dentro de Ver más
         Últimas publicaciones, dentro de Ver más
         Otras personas también buscan, dentro de Ver más
         Imágenes
@@ -1233,17 +1229,16 @@
         Quitar el aviso de resultados personalizados
         Quitar Ayuda y Enviar comentarios
         Aspecto
-        Tema negro si no hay cuenta iniciada *
+        Tema negro si no hay cuenta iniciada
         Privacidad y filtros
         Rechazar siempre las cookies, sin que salga el aviso
-        No compartir mi ubicación exacta *
-        Bloquear la telemetría *
-        Ver resultados sin filtrar ni desenfocar (sin cuenta) *`],
+        No compartir mi ubicación exacta
+        Bloquear la telemetría
+        Ver resultados sin filtrar ni desenfocar (sin cuenta)`],
       pt: ['Português', `
         Abrir opções
         Fechar
-        Ativar o script *
-        * Recarregue a página para ver estas mudanças por completo.
+        Ativar o script
         Idioma
         Topo da página
         Remover a barra lateral esquerda
@@ -1265,14 +1260,14 @@
         Remover Ferramentas (exceto em Imagens)
         Remover as sugestões abaixo das guias
         Resultados
-        Remover tudo de IA *
+        Remover tudo de IA
         Remover anúncios e patrocinados
         Remover O que as pessoas estão dizendo
         Remover As pessoas também perguntam
         Remover Lugares (exceto ao buscar restaurantes)
         Principais notícias em tamanho pequeno
         Painel da direita
-        Ver resultados sobre, dentro de Ver mais *
+        Ver resultados sobre, dentro de Ver mais
         Últimas postagens, dentro de Ver mais
         As pessoas também pesquisam, dentro de Ver mais
         Imagens
@@ -1287,17 +1282,16 @@
         Remover o aviso de resultados personalizados
         Remover Ajuda e Enviar feedback
         Aparência
-        Tema preto sem conta conectada *
+        Tema preto sem conta conectada
         Privacidade e filtros
         Rejeitar sempre os cookies, sem mostrar o aviso
-        Não compartilhar minha localização exata *
-        Bloquear a telemetria *
-        Ver resultados sem filtro nem desfoque (sem conta) *`],
+        Não compartilhar minha localização exata
+        Bloquear a telemetria
+        Ver resultados sem filtro nem desfoque (sem conta)`],
       fr: ['Français', `
         Ouvrir les paramètres
         Fermer
-        Activer le script *
-        * Rechargez la page pour voir tous ces changements.
+        Activer le script
         Langue
         Haut de la page
         Retirer la barre latérale gauche
@@ -1319,14 +1313,14 @@
         Retirer Outils (sauf dans Images)
         Retirer les suggestions sous les onglets
         Résultats
-        Retirer tout ce qui concerne l'IA *
+        Retirer tout ce qui concerne l'IA
         Retirer les annonces et résultats sponsorisés
         Retirer Avis des internautes
         Retirer Autres questions
         Retirer Lieux (sauf si vous cherchez un restaurant)
         À la une en petit format
         Panneau de droite
-        Voir les résultats sur, dans Voir plus *
+        Voir les résultats sur, dans Voir plus
         Derniers posts, dans Voir plus
         Recherches associées, dans Voir plus
         Images
@@ -1341,17 +1335,16 @@
         Retirer l'avis de résultats personnalisés
         Retirer Aide et Envoyer des commentaires
         Apparence
-        Thème noir sans compte connecté *
+        Thème noir sans compte connecté
         Confidentialité et filtres
         Toujours refuser les cookies, sans afficher l'avis
-        Ne pas partager ma position exacte *
-        Bloquer la télémétrie *
-        Voir les résultats sans filtre ni flou (sans compte) *`],
+        Ne pas partager ma position exacte
+        Bloquer la télémétrie
+        Voir les résultats sans filtre ni flou (sans compte)`],
       de: ['Deutsch', `
         Einstellungen öffnen
         Schließen
-        Skript aktivieren *
-        * Lade die Seite neu, um alle Änderungen zu sehen.
+        Skript aktivieren
         Sprache
         Seitenanfang
         Linke Seitenleiste entfernen
@@ -1373,14 +1366,14 @@
         Suchfilter entfernen (außer bei Bilder)
         Vorschläge unter den Tabs entfernen
         Ergebnisse
-        Alles mit KI entfernen *
+        Alles mit KI entfernen
         Anzeigen und Gesponsertes entfernen
         Nutzermeinungen entfernen
         Ähnliche Fragen entfernen
         Orte entfernen (außer bei der Suche nach Restaurants)
         Schlagzeilen kleiner anzeigen
         Rechte Spalte
-        Ergebnisse anzeigen für, unter Mehr anzeigen *
+        Ergebnisse anzeigen für, unter Mehr anzeigen
         Neueste Beiträge, unter Mehr anzeigen
         Wird auch oft gesucht, unter Mehr anzeigen
         Bilder
@@ -1395,17 +1388,16 @@
         Hinweis auf personalisierte Ergebnisse entfernen
         Hilfe und Feedback geben entfernen
         Darstellung
-        Schwarzes Design ohne Anmeldung *
+        Schwarzes Design ohne Anmeldung
         Datenschutz und Filter
         Cookies immer ablehnen, ohne den Hinweis zu zeigen
-        Meinen genauen Standort nicht teilen *
-        Telemetrie blockieren *
-        Ergebnisse ungefiltert und unverpixelt zeigen (ohne Anmeldung) *`],
+        Meinen genauen Standort nicht teilen
+        Telemetrie blockieren
+        Ergebnisse ungefiltert und unverpixelt zeigen (ohne Anmeldung)`],
       it: ['Italiano', `
         Apri impostazioni
         Chiudi
-        Attiva lo script *
-        * Ricarica la pagina per vedere tutte le modifiche.
+        Attiva lo script
         Lingua
         Inizio della pagina
         Togli la barra laterale sinistra
@@ -1427,14 +1419,14 @@
         Togli Strumenti (tranne in Immagini)
         Togli i suggerimenti sotto le schede
         Risultati
-        Togli tutto ciò che riguarda l'IA *
+        Togli tutto ciò che riguarda l'IA
         Togli annunci e risultati sponsorizzati
         Togli Cosa dicono le persone
         Togli Le persone hanno chiesto anche
         Togli Luoghi (tranne se cerchi ristoranti)
         Notizie principali in piccolo
         Pannello di destra
-        Visualizza risultati relativi a, in Mostra altro *
+        Visualizza risultati relativi a, in Mostra altro
         Ultimi post, in Mostra altro
         Ricerche correlate, in Mostra altro
         Immagini
@@ -1449,17 +1441,16 @@
         Togli l'avviso di risultati personalizzati
         Togli Guida e Invia feedback
         Aspetto
-        Tema nero senza account collegato *
+        Tema nero senza account collegato
         Privacy e filtri
         Rifiuta sempre i cookie, senza mostrare l'avviso
-        Non condividere la mia posizione esatta *
-        Blocca la telemetria *
-        Mostra i risultati senza filtri né sfocature (senza account) *`],
+        Non condividere la mia posizione esatta
+        Blocca la telemetria
+        Mostra i risultati senza filtri né sfocature (senza account)`],
       nl: ['Nederlands', `
         Instellingen openen
         Sluiten
-        Script inschakelen *
-        * Laad de pagina opnieuw om alle wijzigingen te zien.
+        Script inschakelen
         Taal
         Bovenkant van de pagina
         Linkerzijbalk verwijderen
@@ -1481,14 +1472,14 @@
         Tools verwijderen (behalve bij Afbeeldingen)
         Suggesties onder de tabbladen verwijderen
         Resultaten
-        Alles met AI verwijderen *
+        Alles met AI verwijderen
         Advertenties en gesponsorde resultaten verwijderen
         Wat mensen zeggen verwijderen
         Mensen vragen ook verwijderen
         Plaatsen verwijderen (behalve als je restaurants zoekt)
         Topverhalen kleiner tonen
         Rechterpaneel
-        Resultaten bekijken over, onder Meer tonen *
+        Resultaten bekijken over, onder Meer tonen
         Nieuwste posts, onder Meer tonen
         Mensen zoeken ook naar, onder Meer tonen
         Afbeeldingen
@@ -1503,17 +1494,16 @@
         Melding over gepersonaliseerde resultaten verwijderen
         Help en Feedback sturen verwijderen
         Weergave
-        Zwart thema zonder ingelogd account *
+        Zwart thema zonder ingelogd account
         Privacy en filters
         Cookies altijd weigeren, zonder de melding te tonen
-        Mijn exacte locatie niet delen *
-        Telemetrie blokkeren *
-        Resultaten ongefilterd en onvervaagd tonen (zonder account) *`],
+        Mijn exacte locatie niet delen
+        Telemetrie blokkeren
+        Resultaten ongefilterd en onvervaagd tonen (zonder account)`],
       pl: ['Polski', `
         Otwórz ustawienia
         Zamknij
-        Włącz skrypt *
-        * Odśwież stronę, aby zobaczyć wszystkie zmiany.
+        Włącz skrypt
         Język
         Góra strony
         Usuń lewy pasek boczny
@@ -1535,14 +1525,14 @@
         Usuń Narzędzia (oprócz Grafiki)
         Usuń sugestie pod kartami
         Wyniki
-        Usuń wszystko, co dotyczy AI *
+        Usuń wszystko, co dotyczy AI
         Usuń reklamy i wyniki sponsorowane
         Usuń opinie użytkowników
         Usuń Podobne pytania
         Usuń Miejsca (chyba że szukasz restauracji)
         Mniejsze Najważniejsze artykuły
         Prawy panel
-        Zobacz wyniki dotyczące, w sekcji Pokaż więcej *
+        Zobacz wyniki dotyczące, w sekcji Pokaż więcej
         Najnowsze posty, w sekcji Pokaż więcej
         Podobne wyszukiwania, w sekcji Pokaż więcej
         Grafika
@@ -1557,17 +1547,16 @@
         Usuń informację o wynikach spersonalizowanych
         Usuń Pomoc i Prześlij opinię
         Wygląd
-        Czarny motyw bez zalogowanego konta *
+        Czarny motyw bez zalogowanego konta
         Prywatność i filtry
         Zawsze odrzucaj pliki cookie, bez pokazywania komunikatu
-        Nie udostępniaj mojej dokładnej lokalizacji *
-        Blokuj telemetrię *
-        Pokazuj wyniki bez filtrowania i rozmycia (bez konta) *`],
+        Nie udostępniaj mojej dokładnej lokalizacji
+        Blokuj telemetrię
+        Pokazuj wyniki bez filtrowania i rozmycia (bez konta)`],
       tr: ['Türkçe', `
         Ayarları aç
         Kapat
-        Betiği etkinleştir *
-        * Tüm değişiklikleri görmek için sayfayı yenileyin.
+        Betiği etkinleştir
         Dil
         Sayfanın üstü
         Sol kenar çubuğunu kaldır
@@ -1589,14 +1578,14 @@
         Araçlar'ı kaldır (Görseller hariç)
         Sekmelerin altındaki önerileri kaldır
         Sonuçlar
-        Yapay zekayla ilgili her şeyi kaldır *
+        Yapay zekayla ilgili her şeyi kaldır
         Reklamları ve sponsorlu sonuçları kaldır
         Kullanıcı görüşlerini kaldır
         Diğer soruları kaldır
         Yerleri kaldır (restoran aramaları hariç)
         Öne çıkan haberleri küçült
         Sağ panel
-        Şununla ilgili sonuçlar, Daha fazla göster içinde *
+        Şununla ilgili sonuçlar, Daha fazla göster içinde
         Son gönderiler, Daha fazla göster içinde
         Kullanıcılar bunları da aradı, Daha fazla göster içinde
         Görseller
@@ -1611,17 +1600,16 @@
         Kişiselleştirilmiş sonuç bildirimini kaldır
         Yardım ve Geri bildirim gönder'i kaldır
         Görünüm
-        Oturum açılmamışsa siyah tema *
+        Oturum açılmamışsa siyah tema
         Gizlilik ve filtreler
         Çerezleri her zaman reddet, bildirimi gösterme
-        Tam konumumu paylaşma *
-        Telemetriyi engelle *
-        Sonuçları filtresiz ve bulanıklaştırmadan göster (oturum açmadan) *`],
+        Tam konumumu paylaşma
+        Telemetriyi engelle
+        Sonuçları filtresiz ve bulanıklaştırmadan göster (oturum açmadan)`],
       ru: ['Русский', `
         Открыть настройки
         Закрыть
-        Включить скрипт *
-        * Перезагрузите страницу, чтобы увидеть все изменения.
+        Включить скрипт
         Язык
         Верх страницы
         Убрать левую боковую панель
@@ -1643,14 +1631,14 @@
         Убрать Инструменты (кроме Картинок)
         Убрать подсказки под вкладками
         Результаты
-        Убрать всё, что связано с ИИ *
+        Убрать всё, что связано с ИИ
         Убрать рекламу и спонсорские результаты
         Убрать мнения пользователей
         Убрать похожие вопросы
         Убрать Места (кроме поиска ресторанов)
         Уменьшить Главные новости
         Правая панель
-        Результаты по теме, внутри «Показать ещё» *
+        Результаты по теме, внутри «Показать ещё»
         Последние публикации, внутри «Показать ещё»
         Люди также ищут, внутри «Показать ещё»
         Картинки
@@ -1665,17 +1653,16 @@
         Убрать уведомление о персонализированных результатах
         Убрать Справку и отправку отзыва
         Внешний вид
-        Чёрная тема без входа в аккаунт *
+        Чёрная тема без входа в аккаунт
         Конфиденциальность и фильтры
         Всегда отклонять файлы cookie, не показывая уведомление
-        Не сообщать моё точное местоположение *
-        Блокировать телеметрию *
-        Показывать результаты без фильтра и размытия (без аккаунта) *`],
+        Не сообщать моё точное местоположение
+        Блокировать телеметрию
+        Показывать результаты без фильтра и размытия (без аккаунта)`],
       ar: ['العربية', `
         فتح الإعدادات
         إغلاق
-        تفعيل السكربت *
-        * أعد تحميل الصفحة لرؤية كل التغييرات.
+        تفعيل السكربت
         اللغة
         أعلى الصفحة
         إزالة الشريط الجانبي الأيسر
@@ -1697,14 +1684,14 @@
         إزالة الأدوات (ما عدا في الصور)
         إزالة الاقتراحات أسفل علامات التبويب
         النتائج
-        إزالة كل ما يخص الذكاء الاصطناعي *
+        إزالة كل ما يخص الذكاء الاصطناعي
         إزالة الإعلانات والنتائج الدعائية
         إزالة آراء المستخدمين
         إزالة الأسئلة الأخرى
         إزالة الأماكن (إلا عند البحث عن مطاعم)
         تصغير أهم الأخبار
         اللوحة اليمنى
-        النتائج ذات الصلة، ضمن عرض المزيد *
+        النتائج ذات الصلة، ضمن عرض المزيد
         أحدث المشاركات، ضمن عرض المزيد
         عمليات بحث أخرى، ضمن عرض المزيد
         الصور
@@ -1719,17 +1706,16 @@
         إزالة إشعار النتائج المخصّصة
         إزالة المساعدة وإرسال الملاحظات
         المظهر
-        مظهر أسود عند عدم تسجيل الدخول *
+        مظهر أسود عند عدم تسجيل الدخول
         الخصوصية والفلاتر
         رفض ملفات تعريف الارتباط دائمًا دون إظهار الإشعار
-        عدم مشاركة موقعي الدقيق *
-        حظر القياس عن بُعد *
-        عرض النتائج دون فلترة أو تمويه (دون تسجيل الدخول) *`],
+        عدم مشاركة موقعي الدقيق
+        حظر القياس عن بُعد
+        عرض النتائج دون فلترة أو تمويه (دون تسجيل الدخول)`],
       hi: ['हिन्दी', `
         सेटिंग खोलें
         बंद करें
-        स्क्रिप्ट चालू करें *
-        * सभी बदलाव देखने के लिए पेज फिर से लोड करें।
+        स्क्रिप्ट चालू करें
         भाषा
         पेज का ऊपरी हिस्सा
         बाईं साइडबार हटाएं
@@ -1751,14 +1737,14 @@
         टूल हटाएं (इमेज को छोड़कर)
         टैब के नीचे के सुझाव हटाएं
         नतीजे
-        AI से जुड़ा सब कुछ हटाएं *
+        AI से जुड़ा सब कुछ हटाएं
         विज्ञापन और प्रायोजित नतीजे हटाएं
         लोगों की राय हटाएं
         लोग यह भी पूछते हैं हटाएं
         जगहें हटाएं (रेस्टोरेंट खोजने पर छोड़कर)
         मुख्य खबरें छोटे आकार में
         दायां पैनल
-        इनसे जुड़े नतीजे देखें, और देखें के अंदर *
+        इनसे जुड़े नतीजे देखें, और देखें के अंदर
         नई पोस्ट, और देखें के अंदर
         लोग यह भी खोजते हैं, और देखें के अंदर
         इमेज
@@ -1773,17 +1759,16 @@
         मनमुताबिक नतीजों की सूचना हटाएं
         सहायता और सुझाव भेजें हटाएं
         दिखावट
-        साइन इन न होने पर काली थीम *
+        साइन इन न होने पर काली थीम
         निजता और फ़िल्टर
         कुकी हमेशा अस्वीकार करें, सूचना दिखाए बिना
-        मेरी सटीक जगह शेयर न करें *
-        टेलीमेट्री ब्लॉक करें *
-        नतीजे बिना फ़िल्टर और धुंधलेपन के दिखाएं (साइन इन के बिना) *`],
+        मेरी सटीक जगह शेयर न करें
+        टेलीमेट्री ब्लॉक करें
+        नतीजे बिना फ़िल्टर और धुंधलेपन के दिखाएं (साइन इन के बिना)`],
       id: ['Bahasa Indonesia', `
         Buka setelan
         Tutup
-        Aktifkan skrip *
-        * Muat ulang halaman untuk melihat semua perubahan.
+        Aktifkan skrip
         Bahasa
         Bagian atas halaman
         Hapus bilah sisi kiri
@@ -1805,14 +1790,14 @@
         Hapus Alat (kecuali di Gambar)
         Hapus saran di bawah tab
         Hasil
-        Hapus semua yang terkait AI *
+        Hapus semua yang terkait AI
         Hapus iklan dan hasil bersponsor
         Hapus pendapat pengguna
         Hapus Orang lain juga bertanya
         Hapus Tempat (kecuali saat mencari restoran)
         Perkecil Berita populer
         Panel kanan
-        Lihat hasil tentang, di dalam Lihat lainnya *
+        Lihat hasil tentang, di dalam Lihat lainnya
         Postingan terbaru, di dalam Lihat lainnya
         Orang lain juga menelusuri, di dalam Lihat lainnya
         Gambar
@@ -1827,17 +1812,16 @@
         Hapus pemberitahuan hasil yang dipersonalisasi
         Hapus Bantuan dan Kirim masukan
         Tampilan
-        Tema hitam saat tidak login *
+        Tema hitam saat tidak login
         Privasi dan filter
         Selalu tolak cookie, tanpa menampilkan pemberitahuan
-        Jangan bagikan lokasi persis saya *
-        Blokir telemetri *
-        Tampilkan hasil tanpa filter dan tanpa blur (tanpa login) *`],
+        Jangan bagikan lokasi persis saya
+        Blokir telemetri
+        Tampilkan hasil tanpa filter dan tanpa blur (tanpa login)`],
       ja: ['日本語', `
         設定を開く
         閉じる
-        スクリプトを有効にする *
-        * すべての変更を反映するには、ページを再読み込みしてください。
+        スクリプトを有効にする
         言語
         ページ上部
         左のサイドバーを消す
@@ -1859,14 +1843,14 @@
         ツールを消す（画像を除く）
         タブの下の候補を消す
         検索結果
-        AI 関連をすべて消す *
+        AI 関連をすべて消す
         広告とスポンサーの結果を消す
         ユーザーの意見を消す
         関連する質問を消す
         場所を消す（レストランを検索した場合を除く）
         トップニュースを小さく表示する
         右のパネル
-        関連する結果を「もっと見る」の中に入れる *
+        関連する結果を「もっと見る」の中に入れる
         最新の投稿を「もっと見る」の中に入れる
         他の人はこちらも検索を「もっと見る」の中に入れる
         画像
@@ -1881,17 +1865,16 @@
         パーソナライズされた結果のお知らせを消す
         ヘルプとフィードバックを消す
         外観
-        ログインしていないときは黒いテーマにする *
+        ログインしていないときは黒いテーマにする
         プライバシーとフィルタ
         Cookie を常に拒否し、通知を表示しない
-        正確な現在地を共有しない *
-        テレメトリをブロックする *
-        結果をフィルタやぼかしなしで表示する（未ログイン時） *`],
+        正確な現在地を共有しない
+        テレメトリをブロックする
+        結果をフィルタやぼかしなしで表示する（未ログイン時）`],
       ko: ['한국어', `
         설정 열기
         닫기
-        스크립트 사용 *
-        * 모든 변경사항을 보려면 페이지를 새로고침하세요.
+        스크립트 사용
         언어
         페이지 상단
         왼쪽 사이드바 제거
@@ -1913,14 +1896,14 @@
         도구 제거(이미지 제외)
         탭 아래 추천 제거
         검색결과
-        AI 관련 항목 모두 제거 *
+        AI 관련 항목 모두 제거
         광고 및 스폰서 결과 제거
         사용자 의견 제거
         관련 질문 제거
         장소 제거(음식점 검색 시 제외)
         주요 뉴스를 작게 표시
         오른쪽 패널
-        관련 결과 보기를 더 보기 안에 넣기 *
+        관련 결과 보기를 더 보기 안에 넣기
         최신 게시물을 더 보기 안에 넣기
         함께 찾은 검색어를 더 보기 안에 넣기
         이미지
@@ -1935,17 +1918,16 @@
         맞춤 검색결과 안내 제거
         고객센터 및 의견 보내기 제거
         모양
-        로그인하지 않았을 때 검은색 테마 *
+        로그인하지 않았을 때 검은색 테마
         개인정보 보호 및 필터
         알림을 표시하지 않고 항상 쿠키 거부
-        내 정확한 위치를 공유하지 않기 *
-        원격 분석 차단 *
-        필터와 흐림 없이 결과 표시(로그아웃 상태) *`],
+        내 정확한 위치를 공유하지 않기
+        원격 분석 차단
+        필터와 흐림 없이 결과 표시(로그아웃 상태)`],
       zh: ['中文', `
         打开设置
         关闭
-        启用脚本 *
-        * 重新加载页面后，这些更改才会完全生效。
+        启用脚本
         语言
         页面顶部
         移除左侧边栏
@@ -1967,14 +1949,14 @@
         移除工具（图片除外）
         移除标签下方的建议
         搜索结果
-        移除所有 AI 内容 *
+        移除所有 AI 内容
         移除广告和赞助内容
         移除用户评论
         移除相关问题
         移除地点（搜索餐厅时除外）
         缩小显示焦点新闻
         右侧面板
-        将“查看相关结果”放入“查看更多” *
+        将“查看相关结果”放入“查看更多”
         将“最新帖子”放入“查看更多”
         将“用户还搜索了”放入“查看更多”
         图片
@@ -1989,12 +1971,12 @@
         移除个性化搜索结果提示
         移除帮助和发送反馈
         外观
-        未登录时使用黑色主题 *
+        未登录时使用黑色主题
         隐私与筛选
         始终拒绝 Cookie，且不显示通知
-        不分享我的精确位置 *
-        阻止遥测 *
-        显示未经过滤和模糊处理的结果（未登录时） *`],
+        不分享我的精确位置
+        阻止遥测
+        显示未经过滤和模糊处理的结果（未登录时）`],
     };
   }
 })();
