@@ -11,6 +11,6 @@ Las versiones nuevas llegan solas.
 
 ## Opciones
 
-En una página de resultados de Google, abre el menú de Violentmonkey y pulsa **Abrir opciones**. Ahí eliges qué se quita y qué se queda.
+En una página de resultados de Google, abre el menú de Violentmonkey y pulsa **Open settings**. Ahí eliges qué se quita y qué se queda. Salen en inglés, y arriba puedes cambiar el idioma.
 
 Autor: Cutor
